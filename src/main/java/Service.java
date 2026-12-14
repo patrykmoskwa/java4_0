@@ -29,6 +29,25 @@ public class Service {
     reader.close();
     return ret;
   }
+  private void saveStudents(Collection<Student> students) throws IOException {
+    var f = new FileWriter("db.txt", false);
+    var b = new BufferedWriter(f);
+    for (Student current : students) {
+      b.append(current.ToString());
+      b.newLine();
+    }
+    b.close();
+  }
+
+  public boolean removeStudent(String name, String surname) throws  IOException {
+    var students = new ArrayList<Student>(getStudents());
+    boolean removed = students.removeIf(st ->
+      st.GetName().equalsIgnoreCase(name) && st.GetSurname().equalsIgnoreCase(surname));
+    if (removed) {
+      saveStudents(students);
+    } 
+    return removed;
+  }
 
   public Student findStudentByName(String name) throws IOException {
     var students = getStudents();
