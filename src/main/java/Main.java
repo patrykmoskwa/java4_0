@@ -21,6 +21,7 @@ class Main {
         System.out.println("1 - Dodaj nowego studenta");
         System.out.println("2 - Wypisz wszystkich studentów");
         System.out.println("3 - Usuń studenta");
+        System.out.println("4 - Znajdz studenta po imieniu");
         System.out.println("0 - Wyjdź");
         System.out.print("Twój wybór: ");
         String choice = scanner.nextLine();
@@ -55,6 +56,16 @@ class Main {
             System.out.println("Usunięto studenta z bazy.");
           } else {
             System.out.println("Nie znaleziono takiego studenta.");
+          }
+        } else if (choice.equals("4")) {
+          System.out.print("Podaj imię studenta do wyszukania: ");
+          String name = scanner.nextLine();
+
+          Student found = s.findStudentByName(name);
+          if (found != null) {
+            System.out.println("Znaleziono: " + found.ToString());
+          } else {
+            System.out.println("Nie znaleziono studenta o podanym imieniu.");
           }
         } else if (choice.equals("0")) {
           break;
