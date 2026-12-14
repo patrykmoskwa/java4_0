@@ -34,7 +34,10 @@ class Main {
           System.out.print("Podaj wiek studenta: ");
           int age = Integer.parseInt(scanner.nextLine());
 
-          s.addStudent(new Student(name, surname, age));
+          System.out.print("Podaj datę urodzenia (bez spacji, np 01-01-2011): ");
+          String birthDate = scanner.nextLine();
+
+          s.addStudent(new Student(name, surname, age, birthDate));
         } else if (choice.equals("2")) {
           var students = s.getStudents();
           for (Student current : students) {
