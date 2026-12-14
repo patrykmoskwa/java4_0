@@ -30,7 +30,13 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) {
+  public Student findStudentByName(String name) throws IOException {
+    var students = getStudents();
+    for (Student current : students) {
+      if (current.GetName().equalsIgnoreCase(name)){
+        return current;
+      }
+    }
     return null;
   }
 }
